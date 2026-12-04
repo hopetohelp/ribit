@@ -158,7 +158,7 @@ export default {
     if (['/download/windows', '/api/windows/latest', '/updates/windows/latest.yml'].includes(pathname)) {
       return windowsStore(request, url, env);
     }
-    if (pathname.startsWith('/updates/windows/')) return windowsUpdateFile(request, pathname);
+    if (pathname.startsWith('/updates/windows/')) return windowsUpdateFile(request, pathname, env);
     if (path === '/api/install/safari' && request.method === 'POST') {
       const id = request.headers.get('X-Ribit-Visitor');
       if (request.headers.get('Origin') !== url.origin || !validBrowserId(id)) {
