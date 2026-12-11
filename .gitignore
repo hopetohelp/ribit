@@ -11,3 +11,5 @@ web/preview/
 
 desktop/node_modules/
 desktop/dist/
+
+web/worker.generated.mjs
