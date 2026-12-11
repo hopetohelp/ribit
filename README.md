@@ -118,9 +118,10 @@ node web/preview-bundle.mjs            # יוצר את web/preview/preview.html 
 node web/preview-bundle.mjs --app-only # יוצר את web/preview/app-preview.html (אפליקציה ישירה ללא iframe)
 ```
 
-ליצירת מודול Worker שאפשר להעלות ל־Cloudflare, הפקודה `node web/build.mjs /path/to/worker.mjs`
-מארזת את אותם קבצים. לאחר פרסום ה־Worker, מחברים אליו את `ribit.hopetohelp.net`
-כ־Custom Domain בחשבון של האזור `hopetohelp.net`. מחברים את מרחב ה־KV הקיים של ההורדות בשם `DOWNLOADS`.
+הפרסום אוטומטי: כל דחיפה ל־`main` בונה ב־Cloudflare Workers Builds את מודול ה־Worker (`node web/build.mjs web/worker.generated.mjs`)
+ומפרסמת אותו לפי `wrangler.toml`, כולל הדומיין `ribit.hopetohelp.net`, מונה הצפיות ומרחב ה־KV `DOWNLOADS`.
+מיום שישי 16:00 עד מוצאי שבת 20:00 (שעון ישראל) הבנייה נעצרת (`scripts/shabbat-guard.mjs`), ודחיפה בזמן הזה לא מתפרסמת.
+קישור חדש ל־Worker מוסיפים ב־`wrangler.toml`, כי קישור שנוסף רק בלוח הבקרה נמחק בפרסום הבא.
 
 ## חנות Android עצמאית
 

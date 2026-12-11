@@ -1,0 +1,45 @@
+# פרסום אוטומטי: Cloudflare Workers Builds מחובר לענף main של הריפו הזה.
+# כל דחיפה ל-main בונה את ה-Worker (node web/build.mjs web/worker.generated.mjs) ומפרסמת אותו ל-ribit.hopetohelp.net.
+# עצירת שבת: scripts/shabbat-guard.mjs מכשיל את הבנייה מיום שישי 16:00 עד מוצאי שבת 20:00 (שעון ישראל), ולכן שום דבר לא מתפרסם בזמן הזה.
+# הסודות (APK_UPLOAD, CHAT_SETUP_HASH, GOOGLE_CLIENT_SECRET, RIBIT_ACCOUNT_KEY) נשמרים ב-Cloudflare ולא נמחקים בפרסום.
+# קישור שמוסיפים בלוח הבקרה של Cloudflare נמחק בפרסום הבא, לכן כל קישור חדש (למשל R2 בשם INSTALLERS) מוסיפים כאן.
+
+name = "ribit"
+main = "web/worker.generated.mjs"
+compatibility_date = "2026-11-18"
+no_bundle = true
+find_additional_modules = false
+workers_dev = false
+preview_urls = false
+keep_vars = true
+
+routes = [
+  { pattern = "ribit.hopetohelp.net", custom_domain = true }
+]
+
+[[durable_objects.bindings]]
+name = "COUNTS"
+class_name = "SiteCounter"
+
+[[migrations]]
+tag = "site-counts-v1"
+new_sqlite_classes = ["SiteCounter"]
+
+[[kv_namespaces]]
+binding = "DOWNLOADS"
+id = "c769dbaebb94467d8fa70151251ed373"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[observability.traces]
+enabled = true
+persist = true
+head_sampling_rate = 0.01
